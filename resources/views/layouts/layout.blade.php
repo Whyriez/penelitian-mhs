@@ -95,13 +95,16 @@
         async function initializeApp() {
             // Set current date
             const today = new Date();
-            document.getElementById("current-date").textContent =
-                today.toLocaleDateString("id-ID", {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                });
+            const currentDateEl = document.getElementById("current-date");
+            if (currentDateEl) {
+                currentDateEl.textContent =
+                    today.toLocaleDateString("id-ID", {
+                        weekday: "long",
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                    });
+            }
 
             // Initialize Data SDK
             if (window.dataSdk) {
@@ -130,23 +133,17 @@
             const sidebar = document.getElementById("sidebar");
             const overlay = document.getElementById("overlay");
 
-            menuToggle.addEventListener("click", () => {
-                sidebar.classList.toggle("sidebar-hidden");
-                overlay.classList.toggle("hidden");
-            });
+            if (menuToggle && sidebar && overlay) {
+                menuToggle.addEventListener("click", () => {
+                    sidebar.classList.toggle("sidebar-hidden");
+                    overlay.classList.toggle("hidden");
+                });
 
-            overlay.addEventListener("click", () => {
-                sidebar.classList.add("sidebar-hidden");
-                overlay.classList.add("hidden");
-            });
-
-            // Filter controls
-            document
-                .getElementById("search")
-                .addEventListener("input", applyFilters);
-            document
-                .getElementById("date-filter")
-                .addEventListener("change", applyFilters);
+                overlay.addEventListener("click", () => {
+                    sidebar.classList.add("sidebar-hidden");
+                    overlay.classList.add("hidden");
+                });
+            }
         }
 
         function applyFilters() {
