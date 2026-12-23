@@ -1,11 +1,11 @@
 @extends('layouts.layout')
-@section('title', 'Admin Dashboard')
+@section('title', 'Operator Dashboard')
 
 @section('content')
     <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-auto">
         <div class="max-w-7xl mx-auto space-y-8">
             <div class="fade-in">
-                <h1 class="text-2xl font-bold text-gray-900">Dashboard Admin</h1>
+                <h1 class="text-2xl font-bold text-gray-900">Dashboard Operator</h1>
                 <p class="text-gray-600 mt-2">Ringkasan aktivitas dan statistik sistem</p>
             </div>
 
@@ -122,7 +122,7 @@
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 fade-in">
                     <div class="flex justify-between items-center mb-6">
                         <h3 class="text-lg font-semibold text-gray-900">Aktivitas Terbaru</h3>
-                        <a href="{{ route('admin.dokumen_masuk') }}"
+                        <a href="{{ route('operator.dokumen_masuk') }}"
                             class="text-sm text-blue-600 hover:text-blue-800 font-medium">
                             Lihat Semua
                         </a>
